@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hiba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #090014;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* GIFT INTRO */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: radial-gradient(circle, #35104e, #090014 75%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 1s;
+}
+
+.intro-title {
+    font-size: 25px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 15px #ff65db;
+    animation: glow 2s infinite alternate;
+}
+
+.gift {
+    position: relative;
+    width: 170px;
+    height: 145px;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 25px #ff39d5);
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 170px;
+    height: 105px;
+    background: linear-gradient(135deg, #ff278c, #a500a9);
+    border-radius: 8px;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background: #ffe16b;
+    left: 72px;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 15px;
+    left: -10px;
+    width: 190px;
+    height: 35px;
+    background: linear-gradient(135deg, #ff65c5, #d00091);
+    border-radius: 8px;
+    transform-origin: left bottom;
+    transition: 1s;
+    z-index: 2;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    left: 82px;
+    width: 25px;
+    height: 35px;
+    background: #ffe16b;
+}
+
+.ribbon {
+    position: absolute;
+    top: -22px;
+    left: 68px;
+    width: 35px;
+    height: 35px;
+    border: 9px solid #ffe16b;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.from {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #ffe4fa;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #ff4bd8;
+}
+
+.tap {
+    margin-top: 20px;
+    color: #ffc4ed;
+    animation: blink 1.2s infinite;
+}
+
+#intro.open .gift-lid {
+    transform: translateY(-85px) rotate(-35deg);
+}
+
+#intro.open {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* BIRTHDAY PAGE */
+#birthday {
+    display: none;
+    min-height: 100vh;
+    padding: 55px 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at top, #45105c, transparent 55%),
+      linear-gradient(135deg, #090014, #20002f, #090014);
+}
+
+#birthday.show {
+    display: block;
+    animation: appear 1.5s;
+}
+
+h1 {
+    margin-top: 55px;
+    font-size: clamp(35px, 8vw, 65px);
+    color: #fff;
+    text-shadow: 0 0 8px #fff, 0 0 20px #ff3ed5, 0 0 45px #b000ff;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #ffd7f5;
+    text-shadow: 0 0 12px #ff43d4;
+}
+
+.message {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    line-height: 2;
+    font-size: 19px;
+    color: #fff0fa;
+    background: #ffffff12;
+    border: 1px solid #ff8de7;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #d000a855;
+    backdrop-filter: blur(8px);
+}
+
+.decoration {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    z-index: 2;
+    animation: fall linear forwards;
+}
+
+.blink {
+    animation: blink 1.5s infinite;
+}
+
+@keyframes glow {
+    from { opacity: .75; filter: brightness(.8); }
+    to { opacity: 1; filter: brightness(1.5); }
+}
+
+@keyframes blink {
+    50% { opacity: .35; }
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fall {
+    to { transform: translateY(115vh) rotate(360deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <div class="intro-title">A SPECIAL GIFT FOR YOU</div>
+
+    <div class="gift" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="ribbon"></div>
+        <div class="gift-box"></div>
+    </div>
+
+    <div class="from">FROM ANAS ❤️</div>
+    <div class="tap">✨ TAP THE GIFT TO OPEN ✨</div>
+</div>
+
+<div id="birthday">
+    <h1>HAPPY BIRTHDAY HIBA</h1>
+
+    <div class="subtitle blink">
+        ✨ Today is your special day ✨
+    </div>
+
+    <div class="message">
+        <h2>💗 To Hiba 💗</h2>
+        <p>
+            Wishing you a beautiful birthday filled with happiness,
+            laughter, love and unforgettable memories.
+            <br><br>
+            May every dream in your heart come true,
+            and may your days always be filled with beautiful moments.
+            <br><br>
+            You deserve all the happiness in the world!
+            <br><br>
+            <strong>HAPPY BIRTHDAY HIBA! 🎂❤️</strong>
+            <br><br>
+            With love, from Anas 💝
+        </p>
+    </div>
+
+    <div class="subtitle">
+        🌹 🦋 🌸 💕 🌷 🦋 🌹
+    </div>
+</div>
+
+<script>
+function openGift() {
+    const intro = document.getElementById("intro");
+    intro.classList.add("open");
+
+    setTimeout(() => {
+        intro.style.display = "none";
+        document.getElementById("birthday").classList.add("show");
+        startEffects();
+    }, 1000);
+}
+
+function startEffects() {
+    const symbols = [
+        "🌹", "🌸", "🌷", "💗", "💕",
+        "💖", "✨", "🦋", "🎈", "💐", "⭐", "❤️"
+    ];
+
+    function createDecoration() {
+        const item = document.createElement("div");
+        item.className = "decoration";
+        item.textContent = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (18 + Math.random() * 25) + "px";
+        item.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 10000);
+    }
+
+    setInterval(createDecoration, 180);
+}
+
+</script>
+
+</body>
+</html>
